@@ -1,7 +1,7 @@
 # Projet DevOps — Guide pas à pas
 
-**Étudiant :** Bahri Mohamed — ESPRIT, A.U. 2025-2026
-**Application :** « Gestion des produits » — **Frontend Angular 18** + **Backend Spring Boot 3.3 (Java 17)** + **Base de données MySQL 8**
+**Étudiant :** Bahri Mohamed — ESPRIT, A.U. 2025-2026  
+**Application :** « Gestion des produits » — **Frontend Angular 18** + **Backend Spring Boot 3.3 (Java 17)** + **Base de données MySQL 8**  
 **Chaîne DevOps :** Git → Maven → SonarQube → Jenkins → Docker / Docker Hub → Docker Compose (→ Kubernetes en bonus) → Prometheus + Grafana
 
 > ⚠️ **Code source :** le sujet indique un projet Spring fourni sur OneDrive. Ce lien n'était pas disponible : le projet ci-dessous est une application Spring Boot + MySQL complète (CRUD REST) écrite pour le projet. Si le professeur impose son projet OneDrive, il suffit de remplacer le dossier `backend/` par ce projet et d'y ajouter les éléments listés à la section 2.3 (Actuator, Micrometer, JaCoCo, Sonar).
@@ -20,6 +20,7 @@
 | `Jenkinsfile` (bloc email commenté) | `ton.email@esprit.tn` | ton email (si tu actives le bonus) |
 
 **Nom des images Docker** (format du sujet `nomprenom_classe_nomProjet`) :
+
 - backend : `<dockerhub_user>/bahrimohamed_<classe>_gestionproduits`
 - frontend : `<dockerhub_user>/bahrimohamed_<classe>_gestionproduits-front`
 
@@ -243,6 +244,7 @@ docker compose logs -f backend
 | Grafana | http://localhost:3000 (admin/admin) | `grafana/grafana` |
 
 Points à expliquer :
+
 - le backend attend que MySQL soit *healthy* (`depends_on: condition: service_healthy`) ;
 - les conteneurs se parlent par **nom de service** sur le réseau `devops-net` (`jdbc:mysql://mysqldb:3306/...`, `proxy_pass http://backend:8080`) ;
 - le frontend appelle `/api` en relatif ; nginx redirige vers le backend → pas de problème CORS ;
@@ -333,6 +335,7 @@ Pour l'ajouter au pipeline : remplacer le stage *Déploiement* par `kubectl appl
 Captures à préparer pour le rapport : `mvn clean install` OK, page GitHub, Stage View Jenkins, credentials (sans afficher les secrets), dashboard SonarQube, Docker Hub, `docker compose ps`, application Angular, Prometheus Targets, dashboard Grafana.
 
 Questions fréquentes :
+
 - *Différence CI / CD ?* CI = build + tests + qualité à chaque commit ; CD = image livrée sur Docker Hub et déployée automatiquement.
 - *Pourquoi un Quality Gate ?* bloquer la livraison si le code ne respecte pas les seuils (bugs, couverture…).
 - *Pourquoi Prometheus en pull ?* Prometheus interroge `/actuator/prometheus` à intervalle régulier ; l'application n'envoie rien.
