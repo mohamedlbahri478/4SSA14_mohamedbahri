@@ -1,0 +1,8 @@
+ Container backend  Started
+ Container frontend  Starting
+ Container frontend  Started
+backend bahrimohamed/bahrimohamed_classe_gestionproduits:1 Up Less than a second
+frontend bahrimohamed/bahrimohamed_classe_gestionproduits-front:1 Up Less than a second
+grafana grafana/grafana:latest Up 10 seconds
+mysqldb mysql:8.0 Up 11 seconds (healthy)
+prometheus prom/prometheus:latest Up 11 seconds

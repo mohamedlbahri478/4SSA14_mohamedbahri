@@ -173,7 +173,9 @@ docker compose -f infra/docker-compose-tools.yml up -d --build jenkins
 docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword
 ```
 
-Jenkins est alors sur http://localhost:8081 (le port 8080 reste au backend). L'image contient déjà le client Docker, docker compose et les plugins.
+Jenkins est alors sur http://localhost:8081 (le port 8080 reste au backend). L'image contient déjà le client Docker, docker compose et les plugins. Le dossier `/var/jenkins_home` est monté **au même chemin** sur l'hôte : sans cela, le stage *Déploiement* (`docker compose up`) ne retrouverait pas les fichiers `monitoring/` montés dans Prometheus et Grafana.
+
+> Avant de lancer le pipeline la première fois, arrêter le `docker compose` lancé à la main (`docker compose down`), sinon les noms de conteneurs (`backend`, `mysqldb`…) sont déjà pris.
 
 ### 5.2 Plugins (Administrer Jenkins → Plugins)
 
@@ -305,7 +307,18 @@ Pour l'ajouter au pipeline : remplacer le stage *Déploiement* par `kubectl appl
 
 ---
 
-## 9. Déroulé conseillé pour la soutenance (≈ 10 min)
+## 9. Vérifications déjà faites (16/12/2026)
+
+| Étape | Résultat |
+|---|---|
+| `mvn clean`, `mvn install`, `mvn package` | BUILD SUCCESS, 7 tests OK (logs dans `docs/logs/`) |
+| SonarQube 9.9 LTS | ANALYSIS SUCCESSFUL, Quality Gate OK, couverture 88,1 % |
+| `docker compose up -d` | 5 conteneurs démarrés ; CRUD testé via le frontend (`:4200/api`) et en direct (`:8080`) ; données présentes dans MySQL |
+| Prometheus / Grafana | cible `spring-boot-backend` UP ; datasource et dashboard provisionnés |
+| Pipeline Jenkins (Jenkins LTS dans Docker) | stages Checkout → Maven → Tests → SonarQube → Quality Gate → Package → Build images backend et frontend : **OK**. Push Docker Hub : échec attendu (identifiants factices pendant le test) → avec tes vrais identifiants dans `dockerhub-creds` il passera. Log : `docs/logs/jenkins-build.log` |
+| Kubernetes (bonus) | manifests appliqués sur un cluster de test : MySQL, frontend, Prometheus, Grafana en Running ; le routage des Services n'a pas pu être validé dans l'environnement de test → à vérifier sur ta VM avec minikube |
+
+## 10. Déroulé conseillé pour la soutenance (≈ 10 min)
 
 1. **Architecture** (schéma section 1) : 3 parties frontend / backend / base + chaîne CI/CD + monitoring.
 2. **Git** : dépôt GitHub `5SIM1_BahriMohamed`, `git log`, petite modification + commit + push en direct.
@@ -327,7 +340,7 @@ Questions fréquentes :
 
 ---
 
-## 10. Dépannage
+## 11. Dépannage
 
 | Problème | Solution |
 |---|---|
