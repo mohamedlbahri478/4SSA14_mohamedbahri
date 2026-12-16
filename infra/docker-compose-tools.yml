@@ -20,11 +20,12 @@ services:
       - "8081:8080"
       - "50000:50000"
     volumes:
-      - jenkins_home:/var/jenkins_home
+      # meme chemin sur l'hote et dans le conteneur : indispensable pour que
+      # "docker compose up" lance depuis Jenkins retrouve les fichiers montes (monitoring/...)
+      - /var/jenkins_home:/var/jenkins_home
       - /var/run/docker.sock:/var/run/docker.sock
     restart: unless-stopped
 
 volumes:
   sonar_data:
   sonar_extensions:
-  jenkins_home:
