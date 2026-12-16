@@ -22,7 +22,7 @@ pipeline {
     }
 
     environment {
-        CLASSE         = 'classe'          // A REMPLACER par ta classe en minuscules, ex: 5sim1
+        CLASSE         = '4ssa14'          // A REMPLACER par ta classe en minuscules, ex: 5sim1
         DOCKERHUB_USER = 'mohamedbahri'    // compte Docker Hub (credential Jenkins "dockerhub")
         IMAGE_BACK     = "${DOCKERHUB_USER}/bahrimohamed_${CLASSE}_gestionproduits"
         IMAGE_FRONT    = "${DOCKERHUB_USER}/bahrimohamed_${CLASSE}_gestionproduits-front"
