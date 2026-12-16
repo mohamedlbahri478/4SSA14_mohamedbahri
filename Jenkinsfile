@@ -1,25 +1,29 @@
 // =====================================================================
-// Projet DevOps ESPRIT - Bahri Mohamed
-// Pipeline CI/CD : Git -> Maven (build + tests) -> SonarQube -> Docker (backend + frontend)
-//                  -> Docker Hub -> Deploiement (docker compose)
+// Projet DevOps ESPRIT - Bahri Mohamed - gestion des produits
+// Git -> Maven (clean, compile, tests, install/package) -> SonarQube
+//     -> Docker (images Spring + Angular) -> [Docker Hub] -> deploiement docker compose (MySQL, Grafana)
 // =====================================================================
 pipeline {
     agent any
 
     tools {
-        jdk 'JDK17'        // Administrer Jenkins > Tools > JDK installations
-        maven 'MAVEN3'     // Administrer Jenkins > Tools > Maven installations
+        maven 'M2_HOME'    // Maven deja configure dans Jenkins (Tools), Java 21 du systeme
+    }
+
+    parameters {
+        booleanParam(name: 'PUSH_DOCKERHUB', defaultValue: false,
+                     description: 'Pousser les images sur Docker Hub (credential Jenkins "dockerhub")')
     }
 
     options {
-        timeout(time: 30, unit: 'MINUTES')
+        timeout(time: 40, unit: 'MINUTES')
         buildDiscarder(logRotator(numToKeepStr: '10'))
         disableConcurrentBuilds()
     }
 
     environment {
-        CLASSE         = 'classe'                       // A REMPLACER par ta classe en minuscules, ex: 5sim1
-        DOCKERHUB_USER = 'bahrimohamed'                 // A REMPLACER par ton identifiant Docker Hub
+        CLASSE         = 'classe'          // A REMPLACER par ta classe en minuscules, ex: 5sim1
+        DOCKERHUB_USER = 'mohamedbahri'    // compte Docker Hub (credential Jenkins "dockerhub")
         IMAGE_BACK     = "${DOCKERHUB_USER}/bahrimohamed_${CLASSE}_gestionproduits"
         IMAGE_FRONT    = "${DOCKERHUB_USER}/bahrimohamed_${CLASSE}_gestionproduits-front"
         TAG            = "${BUILD_NUMBER}"
@@ -28,7 +32,6 @@ pipeline {
     stages {
         stage('Checkout Git') {
             steps {
-                // Le job "Pipeline script from SCM" recupere deja le depot ; on l'affiche pour la trace.
                 checkout scm
                 sh 'git log -1 --oneline'
             }
@@ -60,9 +63,8 @@ pipeline {
         stage('Analyse SonarQube') {
             steps {
                 dir('backend') {
-                    // "SonarQube" = nom du serveur dans Administrer Jenkins > System > SonarQube servers
                     withSonarQubeEnv('SonarQube') {
-                        sh 'mvn -B sonar:sonar -Dsonar.projectKey=gestion-produits'
+                        sh 'mvn -B sonar:sonar -Dsonar.projectKey=gestion-produits -Dsonar.host.url=$SONAR_HOST_URL'
                     }
                 }
             }
@@ -70,14 +72,19 @@ pipeline {
 
         stage('Quality Gate') {
             steps {
-                // Necessite un webhook SonarQube -> http://<jenkins>:8080/sonarqube-webhook/
                 timeout(time: 5, unit: 'MINUTES') {
-                    waitForQualityGate abortPipeline: false
+                    script {
+                        def qg = waitForQualityGate()
+                        echo "Statut du Quality Gate : ${qg.status}"
+                    }
+                }
+                withSonarQubeEnv('SonarQube') {
+                    sh 'curl -s -u "$SONAR_AUTH_TOKEN:" "$SONAR_HOST_URL/api/measures/component?component=gestion-produits&metricKeys=bugs,vulnerabilities,code_smells,coverage"; echo'
                 }
             }
         }
 
-        stage('Maven Package / Install') {
+        stage('Maven Install / Package') {
             steps {
                 dir('backend') { sh 'mvn -B install -DskipTests' }
             }
@@ -88,23 +95,22 @@ pipeline {
             }
         }
 
-        stage('Build Image Backend') {
+        stage('Build Image Backend (Spring)') {
             steps {
                 sh 'docker build -t ${IMAGE_BACK}:${TAG} -t ${IMAGE_BACK}:latest ./backend'
             }
         }
 
-        stage('Build Image Frontend') {
+        stage('Build Image Frontend (Angular)') {
             steps {
-                // Build Angular + nginx en multi-stage : pas besoin de Node sur Jenkins
                 sh 'docker build -t ${IMAGE_FRONT}:${TAG} -t ${IMAGE_FRONT}:latest ./frontend'
             }
         }
 
         stage('Push DockerHub') {
+            when { expression { return params.PUSH_DOCKERHUB } }
             steps {
-                // Ne jamais mettre le mot de passe en clair : Jenkins Credentials (id = dockerhub-creds)
-                withCredentials([usernamePassword(credentialsId: 'dockerhub-creds',
+                withCredentials([usernamePassword(credentialsId: 'dockerhub',
                                                   usernameVariable: 'DH_USER',
                                                   passwordVariable: 'DH_PASS')]) {
                     sh '''
@@ -113,6 +119,7 @@ pipeline {
                         docker push ${IMAGE_BACK}:latest
                         docker push ${IMAGE_FRONT}:${TAG}
                         docker push ${IMAGE_FRONT}:latest
+                        docker logout
                     '''
                 }
             }
@@ -122,28 +129,19 @@ pipeline {
             steps {
                 sh '''
                     export CLASSE=${CLASSE} DOCKERHUB_USER=${DOCKERHUB_USER} TAG=${TAG}
-                    docker compose up -d --no-build
-                    docker compose ps
+                    docker compose -p projet-devops up -d --no-build
+                    docker compose -p projet-devops ps
                 '''
             }
         }
     }
 
     post {
-        always {
-            sh 'docker logout || true'
-        }
         success {
-            echo "Pipeline OK : ${IMAGE_BACK}:${TAG} et ${IMAGE_FRONT}:${TAG} livrees et deployees"
+            echo "Pipeline OK : ${IMAGE_BACK}:${TAG} et ${IMAGE_FRONT}:${TAG} construites et deployees"
         }
         failure {
             echo 'Pipeline en echec : consulter les logs du stage en rouge'
         }
-        // ===== Amelioration possible : notification email (plugin Email Extension) =====
-        // always {
-        //     emailext subject: "Jenkins - ${JOB_NAME} #${BUILD_NUMBER} : ${currentBuild.currentResult}",
-        //              body: "Resultat : ${currentBuild.currentResult}\nDetails : ${BUILD_URL}",
-        //              to: 'ton.email@esprit.tn'
-        // }
     }
 }

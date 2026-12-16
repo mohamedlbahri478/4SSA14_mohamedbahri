@@ -2,41 +2,33 @@
 [INFO] 
 [INFO] ---------------------< tn.esprit:gestion-produits >---------------------
 [INFO] Building gestion-produits 1.0.0
-[INFO]   from pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
-[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ gestion-produits ---
-[INFO] argLine set to -javaagent:/home/box/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/workspace/projet-devops/CLASSE_BahriMohamed/backend/target/jacoco.exec
+[INFO] --- jacoco-maven-plugin:0.8.12:prepare-agent (prepare-agent) @ gestion-produits ---
+[INFO] argLine set to -javaagent:/home/vagrant/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/vagrant/projet-devops/backend/target/jacoco.exec
 [INFO] 
-[INFO] --- resources:3.3.1:resources (default-resources) @ gestion-produits ---
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ gestion-produits ---
 [INFO] Copying 1 resource from src/main/resources to target/classes
 [INFO] Copying 0 resource from src/main/resources to target/classes
 [INFO] 
-[INFO] --- compiler:3.13.0:compile (default-compile) @ gestion-produits ---
+[INFO] --- maven-compiler-plugin:3.13.0:compile (default-compile) @ gestion-produits ---
 [INFO] Nothing to compile - all classes are up to date.
 [INFO] 
-[INFO] --- resources:3.3.1:testResources (default-testResources) @ gestion-produits ---
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ gestion-produits ---
 [INFO] Copying 1 resource from src/test/resources to target/test-classes
 [INFO] 
-[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ gestion-produits ---
+[INFO] --- maven-compiler-plugin:3.13.0:testCompile (default-testCompile) @ gestion-produits ---
 [INFO] Nothing to compile - all classes are up to date.
 [INFO] 
-[INFO] --- surefire:3.2.5:test (default-test) @ gestion-produits ---
+[INFO] --- maven-surefire-plugin:3.2.5:test (default-test) @ gestion-produits ---
 [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
 [INFO] 
 [INFO] -------------------------------------------------------
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
-[INFO] Running tn.esprit.gestionproduits.services.ProduitServiceImplTest
-WARNING: A Java agent has been loaded dynamically (/home/box/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar)
-WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
-WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
-WARNING: Dynamic loading of agents will be disallowed by default in a future release
-OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.433 s -- in tn.esprit.gestionproduits.services.ProduitServiceImplTest
 [INFO] Running tn.esprit.gestionproduits.controllers.ProduitRestControllerTest
-14:20:43.015 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [tn.esprit.gestionproduits.controllers.ProduitRestControllerTest]: ProduitRestControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-14:20:43.165 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration tn.esprit.gestionproduits.GestionProduitsApplication for test class tn.esprit.gestionproduits.controllers.ProduitRestControllerTest
+14:55:11.141 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [tn.esprit.gestionproduits.controllers.ProduitRestControllerTest]: ProduitRestControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+14:55:11.390 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration tn.esprit.gestionproduits.GestionProduitsApplication for test class tn.esprit.gestionproduits.controllers.ProduitRestControllerTest
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -47,45 +39,52 @@ OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader clas
 
  :: Spring Boot ::                (v3.3.5)
 
-2026-12-16T14:20:43.614+01:00  INFO 556891 --- [gestion-produits] [           main] t.e.g.c.ProduitRestControllerTest        : Starting ProduitRestControllerTest using Java 21.0.13.1 with PID 556891 (started by box in /workspace/projet-devops/CLASSE_BahriMohamed/backend)
-2026-12-16T14:20:43.616+01:00  INFO 556891 --- [gestion-produits] [           main] t.e.g.c.ProduitRestControllerTest        : No active profile set, falling back to 1 default profile: "default"
-2026-12-16T14:20:44.544+01:00  INFO 556891 --- [gestion-produits] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-12-16T14:20:44.598+01:00  INFO 556891 --- [gestion-produits] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 45 ms. Found 1 JPA repository interface.
-2026-12-16T14:20:45.343+01:00  INFO 556891 --- [gestion-produits] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-12-16T14:20:45.428+01:00  INFO 556891 --- [gestion-produits] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
-2026-12-16T14:20:45.474+01:00  INFO 556891 --- [gestion-produits] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
-2026-12-16T14:20:45.612+01:00  INFO 556891 --- [gestion-produits] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-12-16T14:20:45.643+01:00  INFO 556891 --- [gestion-produits] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-16T14:20:45.941+01:00  INFO 556891 --- [gestion-produits] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:testdb user=SA
-2026-12-16T14:20:45.943+01:00  INFO 556891 --- [gestion-produits] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-12-16T14:20:46.768+01:00  INFO 556891 --- [gestion-produits] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-12-16T14:20:46.809+01:00  INFO 556891 --- [gestion-produits] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-12-16T14:20:47.474+01:00  WARN 556891 --- [gestion-produits] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-12-16T14:20:48.154+01:00  INFO 556891 --- [gestion-produits] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-16T14:20:48.154+01:00  INFO 556891 --- [gestion-produits] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-16T14:20:48.163+01:00  INFO 556891 --- [gestion-produits] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 4 endpoints beneath base path '/actuator'
-2026-12-16T14:20:48.191+01:00  INFO 556891 --- [gestion-produits] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 36 ms
-2026-12-16T14:20:48.246+01:00  INFO 556891 --- [gestion-produits] [           main] t.e.g.c.ProduitRestControllerTest        : Started ProduitRestControllerTest in 4.92 seconds (process running for 7.474)
-2026-12-16T14:20:48.822+01:00  WARN 556891 --- [gestion-produits] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public tn.esprit.gestionproduits.entities.Produit tn.esprit.gestionproduits.controllers.ProduitRestController.add(tn.esprit.gestionproduits.entities.Produit) with 2 errors: [Field error in object 'produit' on field 'prix': rejected value [-1.0]; codes [PositiveOrZero.produit.prix,PositiveOrZero.prix,PositiveOrZero.double,PositiveOrZero]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [produit.prix,prix]; arguments []; default message [prix]]; default message [must be greater than or equal to 0]] [Field error in object 'produit' on field 'nom': rejected value []; codes [NotBlank.produit.nom,NotBlank.nom,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [produit.nom,nom]; arguments []; default message [nom]]; default message [must not be blank]] ]
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.243 s -- in tn.esprit.gestionproduits.controllers.ProduitRestControllerTest
+2026-12-16T14:55:11.926Z  INFO 16454 --- [gestion-produits] [           main] t.e.g.c.ProduitRestControllerTest        : Starting ProduitRestControllerTest using Java 21.0.13.1 with PID 16454 (started by vagrant in /vagrant/projet-devops/backend)
+2026-12-16T14:55:11.928Z  INFO 16454 --- [gestion-produits] [           main] t.e.g.c.ProduitRestControllerTest        : No active profile set, falling back to 1 default profile: "default"
+2026-12-16T14:55:13.666Z  INFO 16454 --- [gestion-produits] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-16T14:55:13.759Z  INFO 16454 --- [gestion-produits] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 88 ms. Found 1 JPA repository interface.
+2026-12-16T14:55:15.523Z  INFO 16454 --- [gestion-produits] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-16T14:55:15.586Z  INFO 16454 --- [gestion-produits] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-16T14:55:15.621Z  INFO 16454 --- [gestion-produits] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-16T14:55:16.597Z  INFO 16454 --- [gestion-produits] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-16T14:55:16.626Z  INFO 16454 --- [gestion-produits] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-16T14:55:17.314Z  INFO 16454 --- [gestion-produits] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:testdb user=SA
+2026-12-16T14:55:17.317Z  INFO 16454 --- [gestion-produits] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-16T14:55:18.354Z  INFO 16454 --- [gestion-produits] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-16T14:55:18.392Z  INFO 16454 --- [gestion-produits] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-16T14:55:19.114Z  WARN 16454 --- [gestion-produits] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-16T14:55:20.174Z  INFO 16454 --- [gestion-produits] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-16T14:55:20.174Z  INFO 16454 --- [gestion-produits] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-16T14:55:20.182Z  INFO 16454 --- [gestion-produits] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 4 endpoints beneath base path '/actuator'
+2026-12-16T14:55:20.196Z  INFO 16454 --- [gestion-produits] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 21 ms
+2026-12-16T14:55:20.261Z  INFO 16454 --- [gestion-produits] [           main] t.e.g.c.ProduitRestControllerTest        : Started ProduitRestControllerTest in 8.705 seconds (process running for 10.532)
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/home/vagrant/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-16T14:55:21.405Z  WARN 16454 --- [gestion-produits] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public tn.esprit.gestionproduits.entities.Produit tn.esprit.gestionproduits.controllers.ProduitRestController.add(tn.esprit.gestionproduits.entities.Produit) with 2 errors: [Field error in object 'produit' on field 'nom': rejected value []; codes [NotBlank.produit.nom,NotBlank.nom,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [produit.nom,nom]; arguments []; default message [nom]]; default message [must not be blank]] [Field error in object 'produit' on field 'prix': rejected value [-1.0]; codes [PositiveOrZero.produit.prix,PositiveOrZero.prix,PositiveOrZero.double,PositiveOrZero]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [produit.prix,prix]; arguments []; default message [prix]]; default message [must be greater than or equal to 0]] ]
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.75 s -- in tn.esprit.gestionproduits.controllers.ProduitRestControllerTest
+[INFO] Running tn.esprit.gestionproduits.services.ProduitServiceImplTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.507 s -- in tn.esprit.gestionproduits.services.ProduitServiceImplTest
 [INFO] 
 [INFO] Results:
 [INFO] 
 [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
 [INFO] 
 [INFO] 
-[INFO] --- jacoco:0.8.12:report (report) @ gestion-produits ---
-[INFO] Loading execution data file /workspace/projet-devops/CLASSE_BahriMohamed/backend/target/jacoco.exec
+[INFO] --- jacoco-maven-plugin:0.8.12:report (report) @ gestion-produits ---
+[INFO] Loading execution data file /vagrant/projet-devops/backend/target/jacoco.exec
 [INFO] Analyzed bundle 'gestion-produits' with 5 classes
 [INFO] 
-[INFO] --- jar:3.4.2:jar (default-jar) @ gestion-produits ---
+[INFO] --- maven-jar-plugin:3.4.2:jar (default-jar) @ gestion-produits ---
 [INFO] 
-[INFO] --- spring-boot:3.3.5:repackage (repackage) @ gestion-produits ---
-[INFO] Replacing main artifact /workspace/projet-devops/CLASSE_BahriMohamed/backend/target/gestion-produits.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
-[INFO] The original artifact has been renamed to /workspace/projet-devops/CLASSE_BahriMohamed/backend/target/gestion-produits.jar.original
+[INFO] --- spring-boot-maven-plugin:3.3.5:repackage (repackage) @ gestion-produits ---
+[INFO] Replacing main artifact /vagrant/projet-devops/backend/target/gestion-produits.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /vagrant/projet-devops/backend/target/gestion-produits.jar.original
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  10.054 s
-[INFO] Finished at: 2026-12-16T14:20:49+01:00
+[INFO] Total time:  26.264 s
+[INFO] Finished at: 2026-12-16T14:55:34Z
 [INFO] ------------------------------------------------------------------------
