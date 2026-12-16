@@ -1,0 +1,38 @@
+<header>
+  <h1>Gestion des produits</h1>
+  <p>Projet DevOps ESPRIT &mdash; Angular + Spring Boot + MySQL &mdash; Bahri Mohamed</p>
+</header>
+
+<main>
+  <div class="erreur" *ngIf="erreur">{{ erreur }}</div>
+
+  <section class="carte">
+    <h2>{{ editionId === null ? 'Ajouter un produit' : 'Modifier le produit #' + editionId }}</h2>
+    <form (ngSubmit)="enregistrer()" #f="ngForm">
+      <input name="nom" placeholder="Nom" [(ngModel)]="form.nom" required>
+      <input name="categorie" placeholder="Categorie" [(ngModel)]="form.categorie">
+      <input name="prix" type="number" min="0" step="0.01" placeholder="Prix" [(ngModel)]="form.prix">
+      <input name="quantite" type="number" min="0" placeholder="Quantite" [(ngModel)]="form.quantite">
+      <button type="submit" [disabled]="!f.valid">{{ editionId === null ? 'Ajouter' : 'Enregistrer' }}</button>
+      <button type="button" *ngIf="editionId !== null" (click)="annuler()">Annuler</button>
+    </form>
+  </section>
+
+  <section class="carte">
+    <h2>Liste des produits ({{ produits.length }}) &mdash; valeur du stock : {{ valeurStock | number:'1.2-2' }} DT</h2>
+    <table>
+      <thead><tr><th>#</th><th>Nom</th><th>Categorie</th><th>Prix</th><th>Quantite</th><th></th></tr></thead>
+      <tbody>
+        <tr *ngFor="let p of produits">
+          <td>{{ p.id }}</td><td>{{ p.nom }}</td><td>{{ p.categorie }}</td>
+          <td>{{ p.prix | number:'1.2-2' }}</td><td>{{ p.quantite }}</td>
+          <td>
+            <button (click)="editer(p)">Modifier</button>
+            <button class="danger" (click)="supprimer(p)">Supprimer</button>
+          </td>
+        </tr>
+        <tr *ngIf="produits.length === 0"><td colspan="6">Aucun produit pour le moment.</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>

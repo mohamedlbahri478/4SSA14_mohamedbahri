@@ -1,0 +1,13 @@
+header { background: #c8102e; color: #fff; padding: 16px 32px; }
+header h1 { margin: 0; }
+header p { margin: 4px 0 0; opacity: .9; }
+main { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+.carte { background: #fff; border-radius: 8px; padding: 16px 24px; margin-bottom: 24px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+form { display: flex; gap: 8px; flex-wrap: wrap; }
+input { padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+button { padding: 8px 14px; border: 0; border-radius: 4px; background: #1f6feb; color: #fff; cursor: pointer; margin-right: 4px; }
+button:disabled { background: #999; }
+button.danger { background: #c8102e; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; }
+.erreur { background: #fde2e2; color: #900; padding: 10px; border-radius: 4px; margin-bottom: 16px; }
