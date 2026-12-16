@@ -1,0 +1,211 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< tn.esprit:gestion-produits >---------------------
+[INFO] Building gestion-produits 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ gestion-produits ---
+[INFO] argLine set to -javaagent:/home/box/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/workspace/projet-devops/CLASSE_BahriMohamed/backend/target/jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ gestion-produits ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ gestion-produits ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ gestion-produits ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ gestion-produits ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ gestion-produits ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running tn.esprit.gestionproduits.services.ProduitServiceImplTest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/home/box/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.485 s -- in tn.esprit.gestionproduits.services.ProduitServiceImplTest
+[INFO] Running tn.esprit.gestionproduits.controllers.ProduitRestControllerTest
+14:28:51.850 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [tn.esprit.gestionproduits.controllers.ProduitRestControllerTest]: ProduitRestControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+14:28:52.083 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration tn.esprit.gestionproduits.GestionProduitsApplication for test class tn.esprit.gestionproduits.controllers.ProduitRestControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-16T14:28:52.599+01:00  INFO 567482 --- [gestion-produits] [           main] t.e.g.c.ProduitRestControllerTest        : Starting ProduitRestControllerTest using Java 21.0.13.1 with PID 567482 (started by box in /workspace/projet-devops/CLASSE_BahriMohamed/backend)
+2026-12-16T14:28:52.601+01:00  INFO 567482 --- [gestion-produits] [           main] t.e.g.c.ProduitRestControllerTest        : No active profile set, falling back to 1 default profile: "default"
+2026-12-16T14:28:53.527+01:00  INFO 567482 --- [gestion-produits] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-16T14:28:53.583+01:00  INFO 567482 --- [gestion-produits] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 46 ms. Found 1 JPA repository interface.
+2026-12-16T14:28:54.291+01:00  INFO 567482 --- [gestion-produits] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-16T14:28:54.355+01:00  INFO 567482 --- [gestion-produits] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-16T14:28:54.393+01:00  INFO 567482 --- [gestion-produits] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-16T14:28:54.565+01:00  INFO 567482 --- [gestion-produits] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-16T14:28:54.611+01:00  INFO 567482 --- [gestion-produits] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-16T14:28:54.969+01:00  INFO 567482 --- [gestion-produits] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:testdb user=SA
+2026-12-16T14:28:54.972+01:00  INFO 567482 --- [gestion-produits] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-16T14:28:55.950+01:00  INFO 567482 --- [gestion-produits] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-16T14:28:55.993+01:00  INFO 567482 --- [gestion-produits] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-16T14:28:56.680+01:00  WARN 567482 --- [gestion-produits] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-16T14:28:57.445+01:00  INFO 567482 --- [gestion-produits] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-16T14:28:57.446+01:00  INFO 567482 --- [gestion-produits] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-16T14:28:57.455+01:00  INFO 567482 --- [gestion-produits] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 4 endpoints beneath base path '/actuator'
+2026-12-16T14:28:57.469+01:00  INFO 567482 --- [gestion-produits] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 22 ms
+2026-12-16T14:28:57.536+01:00  INFO 567482 --- [gestion-produits] [           main] t.e.g.c.ProduitRestControllerTest        : Started ProduitRestControllerTest in 5.257 seconds (process running for 8.106)
+2026-12-16T14:28:58.114+01:00  WARN 567482 --- [gestion-produits] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public tn.esprit.gestionproduits.entities.Produit tn.esprit.gestionproduits.controllers.ProduitRestController.add(tn.esprit.gestionproduits.entities.Produit) with 2 errors: [Field error in object 'produit' on field 'nom': rejected value []; codes [NotBlank.produit.nom,NotBlank.nom,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [produit.nom,nom]; arguments []; default message [nom]]; default message [must not be blank]] [Field error in object 'produit' on field 'prix': rejected value [-1.0]; codes [PositiveOrZero.produit.prix,PositiveOrZero.prix,PositiveOrZero.double,PositiveOrZero]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [produit.prix,prix]; arguments []; default message [prix]]; default message [must be greater than or equal to 0]] ]
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.718 s -- in tn.esprit.gestionproduits.controllers.ProduitRestControllerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ gestion-produits ---
+[INFO] Loading execution data file /workspace/projet-devops/CLASSE_BahriMohamed/backend/target/jacoco.exec
+[INFO] Analyzed bundle 'gestion-produits' with 5 classes
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ gestion-produits ---
+[INFO] 
+[INFO] --- spring-boot:3.3.5:repackage (repackage) @ gestion-produits ---
+[INFO] Replacing main artifact /workspace/projet-devops/CLASSE_BahriMohamed/backend/target/gestion-produits.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /workspace/projet-devops/CLASSE_BahriMohamed/backend/target/gestion-produits.jar.original
+[INFO] 
+[INFO] ---------------------< tn.esprit:gestion-produits >---------------------
+[INFO] Building gestion-produits 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- sonar:4.0.0.4121:sonar (default-cli) @ gestion-produits ---
+[INFO] 14:28:59.229 Java 21.0.13.1 Debian (64-bit)
+[INFO] 14:28:59.230 Linux 6.12.115+ (amd64)
+[INFO] 14:28:59.365 User cache: /home/box/.sonar/cache
+[INFO] 14:28:59.421 Communicating with SonarQube Server 9.9.8.100196
+[INFO] 14:28:59.431 Default locale: "en", source code encoding: "UTF-8"
+[INFO] 14:28:59.813 Load global settings
+[INFO] 14:28:59.899 Load global settings (done) | time=87ms
+[INFO] 14:28:59.901 Server id: 147B411E-AaJ_BRojLjDl1tgVWCuR
+[INFO] 14:28:59.906 User cache: /home/box/.sonar/cache
+[INFO] 14:28:59.909 Load/download plugins
+[INFO] 14:28:59.909 Load plugins index
+[INFO] 14:28:59.972 Load plugins index (done) | time=63ms
+[INFO] 14:29:00.882 Load/download plugins (done) | time=973ms
+[INFO] 14:29:01.246 Process project properties
+[INFO] 14:29:01.252 Process project properties (done) | time=7ms
+[INFO] 14:29:01.255 Execute project builders
+[INFO] 14:29:01.256 Execute project builders (done) | time=1ms
+[INFO] 14:29:01.258 Project key: gestion-produits
+[INFO] 14:29:01.258 Base dir: /workspace/projet-devops/CLASSE_BahriMohamed/backend
+[INFO] 14:29:01.259 Working dir: /workspace/projet-devops/CLASSE_BahriMohamed/backend/target/sonar
+[INFO] 14:29:01.264 Load project settings for component key: 'gestion-produits'
+[WARNING] 14:29:01.390 SCM provider autodetection failed. Please use "sonar.scm.provider" to define SCM of your project, or disable the SCM Sensor in the project settings.
+[INFO] 14:29:01.396 Load quality profiles
+[INFO] 14:29:01.488 Load quality profiles (done) | time=92ms
+[INFO] 14:29:01.505 Load active rules
+[INFO] 14:29:02.927 Load active rules (done) | time=1422ms
+[INFO] 14:29:02.932 Load analysis cache
+[INFO] 14:29:02.937 Load analysis cache (404) | time=4ms
+[INFO] 14:29:02.982 Load project repositories
+[INFO] 14:29:02.987 Load project repositories (done) | time=5ms
+[INFO] 14:29:03.008 Indexing files...
+[INFO] 14:29:03.008 Project configuration:
+[INFO] 14:29:03.009   Excluded sources: **/GestionProduitsApplication.java
+[INFO] 14:29:03.025 9 files indexed
+[INFO] 14:29:03.025 1 file ignored because of inclusion/exclusion patterns
+[INFO] 14:29:03.026 Quality profile for java: Sonar way
+[INFO] 14:29:03.026 Quality profile for xml: Sonar way
+[INFO] 14:29:03.026 ------------- Run sensors on module gestion-produits (Bahri Mohamed)
+[INFO] 14:29:03.092 Load metrics repository
+[INFO] 14:29:03.111 Load metrics repository (done) | time=19ms
+[INFO] 14:29:04.082 Sensor JavaSensor [java]
+[INFO] 14:29:04.086 Configured Java source version (sonar.java.source): 17
+[INFO] 14:29:04.089 JavaClasspath initialization
+[INFO] 14:29:04.093 JavaClasspath initialization (done) | time=4ms
+[INFO] 14:29:04.093 JavaTestClasspath initialization
+[INFO] 14:29:04.096 JavaTestClasspath initialization (done) | time=3ms
+[INFO] 14:29:04.102 Server-side caching is enabled. The Java analyzer will not try to leverage data from a previous analysis.
+[INFO] 14:29:04.105 Using ECJ batch to parse 6 Main java source files with batch size 209 KB.
+[INFO] 14:29:04.227 Starting batch processing.
+[INFO] 14:29:04.599 The Java analyzer cannot skip unchanged files in this context. A full analysis is performed for all files.
+[INFO] 14:29:05.050 100% analyzed
+[INFO] 14:29:05.051 Batch processing: Done.
+[INFO] 14:29:05.052 Did not optimize analysis for any files, performed a full analysis for all 6 files.
+[INFO] 14:29:05.053 Using ECJ batch to parse 2 Test java source files with batch size 209 KB.
+[INFO] 14:29:05.056 Starting batch processing.
+[INFO] 14:29:05.181 100% analyzed
+[INFO] 14:29:05.181 Batch processing: Done.
+[INFO] 14:29:05.182 Did not optimize analysis for any files, performed a full analysis for all 2 files.
+[INFO] 14:29:05.182 No "Generated" source files to scan.
+[INFO] 14:29:05.182 Sensor JavaSensor [java] (done) | time=1101ms
+[INFO] 14:29:05.182 Sensor JaCoCo XML Report Importer [jacoco]
+[INFO] 14:29:05.186 Importing 1 report(s). Turn your logs in debug mode in order to see the exhaustive list.
+[INFO] 14:29:05.207 Sensor JaCoCo XML Report Importer [jacoco] (done) | time=25ms
+[INFO] 14:29:05.207 Sensor CSS Rules [javascript]
+[INFO] 14:29:05.208 No CSS, PHP, HTML or VueJS files are found in the project. CSS analysis is skipped.
+[INFO] 14:29:05.208 Sensor CSS Rules [javascript] (done) | time=1ms
+[INFO] 14:29:05.208 Sensor C# Project Type Information [csharp]
+[INFO] 14:29:05.209 Sensor C# Project Type Information [csharp] (done) | time=0ms
+[INFO] 14:29:05.209 Sensor C# Analysis Log [csharp]
+[INFO] 14:29:05.226 Sensor C# Analysis Log [csharp] (done) | time=17ms
+[INFO] 14:29:05.226 Sensor C# Properties [csharp]
+[INFO] 14:29:05.226 Sensor C# Properties [csharp] (done) | time=0ms
+[INFO] 14:29:05.226 Sensor SurefireSensor [java]
+[INFO] 14:29:05.227 parsing [/workspace/projet-devops/CLASSE_BahriMohamed/backend/target/surefire-reports]
+[INFO] 14:29:05.287 Sensor SurefireSensor [java] (done) | time=61ms
+[INFO] 14:29:05.288 Sensor HTML [web]
+[INFO] 14:29:05.290 Sensor HTML [web] (done) | time=2ms
+[INFO] 14:29:05.290 Sensor XML Sensor [xml]
+[INFO] 14:29:05.293 1 source file to be analyzed
+[INFO] 14:29:05.390 1/1 source file has been analyzed
+[INFO] 14:29:05.391 Sensor XML Sensor [xml] (done) | time=101ms
+[INFO] 14:29:05.391 Sensor TextAndSecretsSensor [text]
+[INFO] 14:29:05.397 9 source files to be analyzed
+[INFO] 14:29:05.412 9/9 source files have been analyzed
+[INFO] 14:29:05.412 Sensor TextAndSecretsSensor [text] (done) | time=21ms
+[INFO] 14:29:05.412 Sensor VB.NET Project Type Information [vbnet]
+[INFO] 14:29:05.413 Sensor VB.NET Project Type Information [vbnet] (done) | time=1ms
+[INFO] 14:29:05.413 Sensor VB.NET Analysis Log [vbnet]
+[INFO] 14:29:05.421 Sensor VB.NET Analysis Log [vbnet] (done) | time=8ms
+[INFO] 14:29:05.422 Sensor VB.NET Properties [vbnet]
+[INFO] 14:29:05.422 Sensor VB.NET Properties [vbnet] (done) | time=0ms
+[INFO] 14:29:05.422 Sensor IaC Docker Sensor [iac]
+[INFO] 14:29:05.424 0 source files to be analyzed
+[INFO] 14:29:05.457 0/0 source files have been analyzed
+[INFO] 14:29:05.457 Sensor IaC Docker Sensor [iac] (done) | time=35ms
+[INFO] 14:29:05.460 ------------- Run sensors on project
+[INFO] 14:29:05.497 Sensor Analysis Warnings import [csharp]
+[INFO] 14:29:05.498 Sensor Analysis Warnings import [csharp] (done) | time=1ms
+[INFO] 14:29:05.498 Sensor Zero Coverage Sensor
+[INFO] 14:29:05.498 Sensor Zero Coverage Sensor (done) | time=0ms
+[INFO] 14:29:05.498 Sensor Java CPD Block Indexer
+[INFO] 14:29:05.509 Sensor Java CPD Block Indexer (done) | time=11ms
+[INFO] 14:29:05.511 SCM Publisher No SCM system was detected. You can use the 'sonar.scm.provider' property to explicitly specify it.
+[INFO] 14:29:05.513 CPD Executor 3 files had no CPD blocks
+[INFO] 14:29:05.513 CPD Executor Calculating CPD for 3 files
+[INFO] 14:29:05.519 CPD Executor CPD calculation finished (done) | time=5ms
+[INFO] 14:29:05.566 Analysis report generated in 45ms, dir size=156.6 kB
+[INFO] 14:29:05.587 Analysis report compressed in 21ms, zip size=34.7 kB
+[INFO] 14:29:05.795 Analysis report uploaded in 207ms
+[INFO] 14:29:05.796 ANALYSIS SUCCESSFUL, you can find the results at: http://localhost:9000/dashboard?id=gestion-produits
+[INFO] 14:29:05.796 Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+[INFO] 14:29:05.796 More about the report processing at http://localhost:9000/api/ce/task?id=AaJ_CtP0LjDl1tgVWMnr
+[INFO] 14:29:05.805 Analysis total time: 4.830 s
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  18.476 s
+[INFO] Finished at: 2026-12-16T14:29:05+01:00
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,80 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 437B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:20-alpine
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/nginx:alpine
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 67B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 11.35kB done
+#5 DONE 0.0s
+
+#6 [build 1/6] FROM docker.io/library/node:20-alpine
+#6 DONE 0.0s
+
+#7 [build 2/6] WORKDIR /app
+#7 DONE 0.0s
+
+#8 [stage-1 1/3] FROM docker.io/library/nginx:alpine
+#8 DONE 0.0s
+
+#9 [build 3/6] COPY package*.json ./
+#9 DONE 0.0s
+
+#10 [stage-1 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#10 DONE 0.0s
+
+#11 [build 4/6] RUN npm install --no-audit --no-fund
+#11 26.82 npm warn deprecated tar@6.2.1: Old versions of tar are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#11 27.61 npm warn deprecated critters@0.0.24: Ownership of Critters has moved to the Nuxt team, who will be maintaining the project going forward. If you'd like to keep using Critters, please switch to the actively-maintained fork at https://github.com/danielroe/beasties
+#11 27.71 npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+#11 28.10 npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#11 32.47 
+#11 32.47 added 852 packages in 32s
+#11 32.47 npm notice
+#11 32.47 npm notice New major version of npm available! 10.8.2 -> 12.2.3
+#11 32.47 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#11 32.47 npm notice To update run: npm install -g npm@12.2.3
+#11 32.47 npm notice
+#11 DONE 33.3s
+
+#12 [build 5/6] COPY . .
+#12 DONE 0.0s
+
+#13 [build 6/6] RUN npm run build
+#13 0.380 
+#13 0.380 > gestion-produits-front@1.0.0 build
+#13 0.380 > ng build
+#13 0.380 
+#13 1.116 ❯ Building...
+#13 7.833 ✔ Building...
+#13 7.835 Initial chunk files   | Names         |  Raw size | Estimated transfer size
+#13 7.835 main-Y5Q6GCTN.js      | main          | 192.75 kB |                53.14 kB
+#13 7.835 polyfills-FFHMD2TL.js | polyfills     |  34.52 kB |                11.28 kB
+#13 7.835 styles-JCNJYQDV.css   | styles        |  84 bytes |                84 bytes
+#13 7.835 
+#13 7.835                       | Initial total | 227.35 kB |                64.50 kB
+#13 7.835 
+#13 7.835 Application bundle generation complete. [6.716 seconds]
+#13 7.835 
+#13 7.837 Output location: /app/dist/gestion-produits-front
+#13 7.837 
+#13 DONE 8.0s
+
+#14 [stage-1 3/3] COPY --from=build /app/dist/gestion-produits-front/browser /usr/share/nginx/html
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers 0.0s done
+#15 writing image sha256:f59b8b54927d107c30f5d33ee8ce8b5092e8de7806496d7a97cba84a7437290a done
+#15 naming to docker.io/library/bahrimohamed_classe_gestionproduits-front:latest done
+#15 DONE 0.0s

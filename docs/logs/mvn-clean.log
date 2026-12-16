@@ -1,0 +1,15 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< tn.esprit:gestion-produits >---------------------
+[INFO] Building gestion-produits 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ gestion-produits ---
+[INFO] Deleting /workspace/projet-devops/CLASSE_BahriMohamed/backend/target
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.293 s
+[INFO] Finished at: 2026-12-16T14:20:25+01:00
+[INFO] ------------------------------------------------------------------------
